@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b2b">
+  <title>NORTHSTAR | Christmas Eve Rescue</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/game.js" defer></script>
+<script src="js/dashboard.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-icon">✦</span>
+        <span>NORTH<span class="brand-gold">STAR</span><small>CHRISTMAS EVE RESCUE</small></span>
+      </a>
+
+      <div class="profile">
+        <div class="avatar">🧝</div>
+        <div><strong>North Pole Explorer</strong><small>Level 01 · New Adventurer</small></div>
+      </div>
+
+      <p class="nav-label">ADVENTURE</p>
+      <nav>
+        <a class="nav-link active" href="#overview">⌂ <span>Dashboard</span></a>
+        <a class="nav-link" href="#world">❄ <span>World Map</span></a>
+        <a class="nav-link" href="#missions">✧ <span>Missions</span></a>
+        <a class="nav-link" href="#achievements">🏆 <span>Achievements</span></a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="north-star">✦</div>
+        <p>THE MAGIC OF CHRISTMAS</p>
+        <small>Every gift carries a little hope.</small>
+        <button id="soundButton" class="sound-button">♫ Sound: ON</button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SUNDAY · DECEMBER 27, 2026</p>
+          <h1>Your Christmas Adventure</h1>
+        </div>
+        <div class="top-actions">
+          <span class="season-pill">❄ WINTER SEASON</span>
+          <div class="small-avatar">🧝</div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-content">
+          <span class="story-tag">✦ A NORTH POLE STORY</span>
+          <h2>Christmas needs<br><span>its brightest star.</span></h2>
+          <p>The Northstar has lost its magic. Explore the winter world, recover the missing gifts and bring the Christmas spirit back to every village.</p>
+          <button id="playButton" class="primary-button">ENTER NORTHSTAR <span>→</span></button>
+          <p id="gameMessage" class="game-message">Your adventure is waiting, explorer.</p>
+        </div>
+        <div class="hero-art" aria-label="Christmas tree and snowy mountains">
+          <div class="moon"></div>
+          <div class="mountain mountain-back"></div>
+          <div class="mountain mountain-front"></div>
+          <div class="tree tree-one">🎄</div>
+          <div class="tree tree-two">🎄</div>
+          <div class="gift gift-one">🎁</div>
+          <div class="gift gift-two">🎁</div>
+          <div class="snow snow-one">✦</div>
+          <div class="snow snow-two">❄</div>
+          <div class="snow snow-three">✧</div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">🎁</span><div><small>GIFTS RECOVERED</small><strong id="giftCount">0 <em>/ 20</em></strong><div class="mini-progress"><i id="giftProgress"></i></div></div></article>
+        <article class="stat-card"><span class="stat-icon">⭐</span><div><small>STAR POINTS</small><strong id="starCount">0</strong><small class="stat-note">Your adventure score</small></div></article>
+        <article class="stat-card"><span class="stat-icon">📜</span><div><small>MISSIONS COMPLETE</small><strong id="missionCount">0 <em>/ 4</em></strong><small class="stat-note">Keep exploring</small></div></article>
+        <article class="stat-card"><span class="stat-icon">🏅</span><div><small>PLAYER LEVEL</small><strong id="levelCount">01</strong><small class="stat-note">North Pole explorer</small></div></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel" id="missions">
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR NEXT STEPS</p><h3>Adventure Missions</h3></div>
+            <span class="counter" id="missionCounter">0 / 4</span>
+          </div>
+          <div class="mission-list">
+            <article class="mission">
+              <span class="mission-icon">🏘️</span>
+              <div class="mission-info"><strong>Explore Snowfall Village</strong><small>Discover the first Christmas village.</small></div>
+              <button class="quest-button" data-quest="0">START</button>
+            </article>
+            <article class="mission">
+              <span class="mission-icon">🎁</span>
+              <div class="mission-info"><strong>Recover the Missing Gifts</strong><small>Find the presents hidden in the snow.</small></div>
+              <button class="quest-button" data-quest="1">START</button>
+            </article>
+            <article class="mission">
+              <span class="mission-icon">💡</span>
+              <div class="mission-info"><strong>Restore the Christmas Lights</strong><small>Bring the village lights back to life.</small></div>
+              <button class="quest-button" data-quest="2">START</button>
+            </article>
+            <article class="mission">
+              <span class="mission-icon">🌟</span>
+              <div class="mission-info"><strong>Find the Northstar</strong><small>Restore the magic of Christmas Eve.</small></div>
+              <button class="quest-button" data-quest="3">START</button>
+            </article>
+          </div>
+        </div>
+
+        <div class="panel world-panel" id="world">
+          <div class="section-heading">
+            <div><p class="eyebrow">EXPLORE THE UNKNOWN</p><h3>Christmas World</h3></div>
+            <span class="map-symbol">✦</span>
+          </div>
+          <div class="world-map">
+            <div class="map-glow"></div>
+            <div class="map-location location-one"><span>🏘️</span><small>Snowfall Village</small></div>
+            <div class="map-path"></div>
+            <div class="map-location location-two"><span>🏭</span><small>Toy Workshop</small></div>
+            <div class="map-location location-three locked"><span>🌲</span><small>Frozen Forest</small></div>
+            <div class="map-location location-four locked"><span>🏰</span><small>North Pole</small></div>
+          </div>
+          <p class="map-caption">Your journey begins in Snowfall Village.</p>
+        </div>
+      </section>
+
+      <section class="panel achievements-panel" id="achievements">
+        <div class="section-heading">
+          <div><p class="eyebrow">MILESTONES</p><h3>Achievement Collection</h3></div>
+          <span class="muted">Your collection</span>
+        </div>
+        <div class="achievement-grid">
+          <div class="achievement"><span>❄️</span><strong>First Snow</strong><small>Begin your adventure</small></div>
+          <div class="achievement"><span>🎁</span><strong>Gift Finder</strong><small>Recover your first gift</small></div>
+          <div class="achievement"><span>💡</span><strong>Light Keeper</strong><small>Restore village lights</small></div>
+          <div class="achievement"><span>🌟</span><strong>Northstar Hero</strong><small>Complete the final mission</small></div>
+        </div>
+      </section>
+
+      <footer>
+        <span>✦ NORTHSTAR: CHRISTMAS EVE RESCUE</span>
+        <span>AN ORIGINAL CHRISTMAS ADVENTURE</span>
+      </footer>
+
+<section id="gameScreen" class="game-screen" hidden>
+
+<section id="lightPuzzle" class="game-screen" hidden>
+  <div class="game-heading">
+    <div>
+      <p>✦ MISSION 3 · MAGICAL CHALLENGE</p>
+      <h2>Restore the Christmas Lights</h2>
+      <p>Watch the magical sequence and repeat it correctly!</p>
+    </div>
+    <button id="exitPuzzleButton">← Dashboard</button>
+  </div>
+
+  <div class="light-puzzle-content">
+    <h3 id="lightStatus">Ready to restore the lights?</h3>
+    <p>Remember the order of the four lights.</p>
+
+    <div class="light-buttons">
+      <button class="magic-light red-light" data-light="0" aria-label="Red light"></button>
+      <button class="magic-light blue-light" data-light="1" aria-label="Blue light"></button>
+      <button class="magic-light green-light" data-light="2" aria-label="Green light"></button>
+      <button class="magic-light gold-light" data-light="3" aria-label="Gold light"></button>
+    </div>
+
+    <p id="lightProgress">Sequence: 0 / 4</p>
+    <button id="startLightPuzzle" class="primary-button">START PUZZLE →</button>
+  </div>
+</section>
+
+  <div class="game-heading">
+    <div>
+      <p>❄ NORTHSTAR ADVENTURE</p>
+      <h2>Snowfall Village</h2>
+      <p>Recover all five missing Christmas presents!</p>
+    </div>
+    <button id="exitGameButton">← Dashboard</button>
+  </div>
+
+  <div class="game-frame">
+    <canvas id="northstarCanvas" width="900" height="520"></canvas>
+  </div>
+
+  <div class="game-controls">
+    <p>← → or A/D: Move | SPACE or ↑: Jump</p>
+    <button id="pauseGameButton">PAUSE</button>
+    <button id="restartGameButton">RESTART</button>
+  </div>
+
+  <p id="northstarStatus">Collect all 5 presents!</p>
+</section>
+
+    </main>
+  </div>
+</body>
+</html>
